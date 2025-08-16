@@ -1,0 +1,120 @@
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: #84a4b1;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+.text {
+  position: absolute;
+  left: 775px;
+  font-size: 60px;
+  color: #fcfcfc;
+  top: 50px;
+}
+.text1 {
+  position: absolute;
+  left: 900px;
+  font-size: 50px;
+  color: #fcfcfc;
+  bottom: 100px;
+}
+.container2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  gap: 30px;
+  width: 30%;
+  height: 60%;
+  perspective: 800px;
+}
+.cube {
+  background-color: #efefef;
+  box-shadow: -10px 8px 0 #637b85;
+  border-radius: 15px;
+  transition: all 1s ease;
+  transform-style: preserve-3d;
+  position: relative;
+  /* perspective: 100px;
+  perspective-origin: left center; */
+  perspective-origin: center center;
+}
+.cube:hover {
+  transform: translateY(4px);
+  border-bottom: 8px solid #c2c2c2;
+  cursor: pointer;
+  /* animation: spin 2s ease 2 alternate both; */
+}
+.face {
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform: rotateX(180deg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backface-visibility: hidden;
+}
+.right,
+.left {
+  width: 30px;
+  height: 100%;
+  inset-block: 0;
+}
+.right {
+  inset-inline-end: 0;
+  transform: rotateY(270deg) translateZ(20px);
+  transform-origin: right center;
+}
+.left {
+  inset-inline-start: 0;
+  transform: rotateY(90deg) translateZ(20px);
+  transform-origin: left center;
+}
+
+.top,
+.bottom {
+  width: 100%;
+  height: 30px;
+  inset-inline: 0;
+}
+.top {
+  inset-block-start: 0;
+  transform: rotateX(270deg) translateZ(20px);
+  transform-origin: center top;
+}
+.bottom {
+  inset-block-end: 0;
+  transform: rotateX(90deg) translateZ(20px);
+  transform-origin: center bottom;
+}
+.xo {
+  font-size: 90px;
+  font-weight: bold;
+  color: rgb(150, 19, 150);
+}
+.ox {
+  font-size: 90px;
+  font-weight: bold;
+  color: rgb(241, 40, 40);
+}
